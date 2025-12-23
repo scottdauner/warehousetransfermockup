@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warehouse Transfer Request</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 40 40">
+                    <rect x="5" y="5" width="12" height="12" fill="white"/>
+                    <rect x="22" y="5" width="12" height="12" fill="white"/>
+                    <rect x="5" y="22" width="12" height="12" fill="white"/>
+                    <rect x="22" y="22" width="12" height="12" fill="#4CAF50"/>
+                </svg>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item active">
+                    <span class="icon">⇄</span>
+                    <span>Warehouse Transfers</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="footer-icon">🏪</div>
+                <div class="footer-text">
+                    <div>Warehouse</div>
+                    <div class="footer-subtext">Management System</div>
+                </div>
+                <div class="footer-date">2025-09-24 18:55:42</div>
+                <div class="footer-version">13.0.8 (beta) © Daisy 2025</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="warehouse-selector">
+                    <label>Selected Warehouse</label>
+                    <select id="selectedWarehouse">
+                        <option>Warehouse 1234</option>
+                        <option>Warehouse 5678</option>
+                    </select>
+                </div>
+                <div class="user-info">
+                    <span class="help-icon">?</span>
+                    <span class="username">Sdauner</span>
+                    <div class="avatar">S</div>
+                </div>
+            </header>
+
+            <!-- Breadcrumb -->
+            <div class="breadcrumb">
+                <span>WAREHOUSE</span>
+                <span class="separator">›</span>
+                <span>INVENTORY TRANSFERS</span>
+            </div>
+
+            <!-- Page Title -->
+            <h1 class="page-title">Warehouse Transfer Request</h1>
+
+            <!-- Form Actions Bar -->
+            <div class="form-actions-bar">
+                <select class="request-type-main">
+                    <option>Request Inventory Transfer</option>
+                </select>
+                <div class="warehouse-fields-row">
+                    <div class="form-group readonly">
+                        <div class="field-display">Receiving Warehouse</div>
+                        <div class="display-value" id="receivingWarehouseDisplayTop"></div>
+                    </div>
+                    <div class="form-group readonly">
+                        <div class="field-display">Fulfillment Warehouse</div>
+                        <div class="display-value" id="fulfillmentWarehouseDisplayTop"></div>
+                    </div>
+                    <div class="form-group readonly">
+                        <div class="field-display">Request Name</div>
+                        <div class="display-value" id="requestNameDisplayTop"></div>
+                    </div>
+                </div>
+                <div class="form-actions-buttons">
+                    <button class="btn-cancel-main">Cancel</button>
+                    <button class="btn-save-draft-main">Save Draft</button>
+                </div>
+            </div>
+
+            <!-- Form Section -->
+            <div class="form-container">
+                <div class="form-section">
+                    <div class="form-grid">
+                        <div class="form-group readonly" id="receivingWarehouseGroup">
+                            <label>Receiving Warehouse</label>
+                            <div class="field-display">Receiving Warehouse</div>
+                            <select id="receivingWarehouse">
+                                <option>Select warehouse</option>
+                                <option>Warehouse 1234</option>
+                                <option>Warehouse 5678</option>
+                            </select>
+                            <div class="display-value" id="receivingWarehouseDisplay"></div>
+                        </div>
+                        <div class="form-group readonly" id="fulfillmentWarehouseGroup">
+                            <label>Fulfillment Warehouse</label>
+                            <div class="field-display">Fulfillment Warehouse</div>
+                            <select id="fulfillmentWarehouse">
+                                <option>Select warehouse</option>
+                                <option>Warehouse 1234</option>
+                                <option>Warehouse 5678</option>
+                            </select>
+                            <div class="display-value" id="fulfillmentWarehouseDisplay"></div>
+                        </div>
+                        <div class="form-group readonly" id="requestNameGroup">
+                            <label>Request Name (Optional)</label>
+                            <div class="field-display">Request Name</div>
+                            <input type="text" id="requestName">
+                            <div class="display-value" id="requestNameDisplay"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid">
+                        <div class="form-group" id="requestStatusGroup">
+                            <label>Request Status</label>
+                            <select id="requestStatus">
+                                <option>Open</option>
+                                <option>Requested</option>
+                                <option>Request Accepted</option>
+                                <option>Picking</option>
+                                <option>Create Manifest</option>
+                                <option>Pending</option>
+                                <option>In Progress</option>
+                                <option>Completed</option>
+                                <option>Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Notes (Optional)</label>
+                        <textarea id="notes" placeholder="Add any additional context or special instructions for this transfer..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Transfer Value Card -->
+                <div class="transfer-value-card">
+                    <h3>TRANSFER VALUE</h3>
+                    <div class="transfer-value-grid">
+                        <div class="transfer-value-column">
+                            <div class="value-item">
+                                <div class="value-label">REQUESTED ITEMS</div>
+                                <div class="value-number" id="requestedItems">0</div>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-label">REQUESTED VALUE</div>
+                                <div class="value-amount" id="requestedValue">$0.00</div>
+                            </div>
+                        </div>
+                        <div class="transfer-value-column fulfilled">
+                            <div class="value-item">
+                                <div class="value-label">FULFILLED ITEMS</div>
+                                <div class="value-number">-</div>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-label">FULFILLED VALUE</div>
+                                <div class="value-amount">-</div>
+                            </div>
+                        </div>
+                        <div class="transfer-value-column received">
+                            <div class="value-item">
+                                <div class="value-label">RECEIVED ITEMS</div>
+                                <div class="value-number">-</div>
+                            </div>
+                            <div class="value-item">
+                                <div class="value-label">RECEIVED VALUE</div>
+                                <div class="value-amount">-</div>
+                            </div>
+                        </div>
+                        <div class="qr-code-container">
+                            <svg width="120" height="120" viewBox="0 0 120 120">
+                                <rect x="0" y="0" width="30" height="30" fill="black"/>
+                                <rect x="10" y="10" width="10" height="10" fill="white"/>
+                                <rect x="90" y="0" width="30" height="30" fill="black"/>
+                                <rect x="100" y="10" width="10" height="10" fill="white"/>
+                                <rect x="0" y="90" width="30" height="30" fill="black"/>
+                                <rect x="10" y="100" width="10" height="10" fill="white"/>
+                                <rect x="40" y="10" width="10" height="10" fill="black"/>
+                                <rect x="60" y="10" width="10" height="10" fill="black"/>
+                                <rect x="40" y="30" width="10" height="10" fill="black"/>
+                                <rect x="50" y="40" width="10" height="10" fill="black"/>
+                                <rect x="70" y="40" width="10" height="10" fill="black"/>
+                                <rect x="40" y="50" width="10" height="10" fill="black"/>
+                                <rect x="60" y="50" width="10" height="10" fill="black"/>
+                                <rect x="80" y="50" width="10" height="10" fill="black"/>
+                                <rect x="50" y="60" width="10" height="10" fill="black"/>
+                                <rect x="70" y="60" width="10" height="10" fill="black"/>
+                                <rect x="40" y="70" width="10" height="10" fill="black"/>
+                                <rect x="60" y="70" width="10" height="10" fill="black"/>
+                                <rect x="80" y="70" width="10" height="10" fill="black"/>
+                                <rect x="50" y="80" width="10" height="10" fill="black"/>
+                                <rect x="70" y="80" width="10" height="10" fill="black"/>
+                                <rect x="90" y="80" width="10" height="10" fill="black"/>
+                                <rect x="40" y="90" width="10" height="10" fill="black"/>
+                                <rect x="60" y="90" width="10" height="10" fill="black"/>
+                                <rect x="80" y="90" width="10" height="10" fill="black"/>
+                                <rect x="50" y="100" width="10" height="10" fill="black"/>
+                                <rect x="70" y="100" width="10" height="10" fill="black"/>
+                                <rect x="90" y="100" width="10" height="10" fill="black"/>
+                                <rect x="100" y="110" width="10" height="10" fill="black"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div class="products-section">
+                <div class="products-header">
+                    <h2>Products</h2>
+                    <div class="products-header-buttons">
+                        <button class="btn-pick-selected" id="btnPickSelected" style="display: none;">Pick Selected</button>
+                        <button class="btn-add-product">+ Add Product</button>
+                    </div>
+                </div>
+
+                <div class="products-table-container">
+                    <table class="products-table">
+                        <thead>
+                            <tr>
+                                <th>WAREHOUSE<br>ID</th>
+                                <th>PRODUCT<br>NAME</th>
+                                <th>QTY</th>
+                                <th>ITEMS<br>PER</th>
+                                <th>ITEMS<br>REQUESTED</th>
+                                <th>VALUE PER<br>ITEM</th>
+                                <th>ITEMS REQUESTED<br>VALUE</th>
+                                <th>ITEMS<br>FULFILLED</th>
+                                <th>ITEMS FULFILLED<br>VALUE</th>
+                                <th>ITEMS<br>RECEIVED</th>
+                                <th>ITEMS RECEIVED<br>VALUE</th>
+                                <th>STATUS</th>
+                                <th>ACTIONS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTableBody">
+                            <tr>
+                                <td colspan="13" class="empty-state">No products added</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="form-footer">
+                    <button class="btn-print">
+                        <span class="icon">🖨</span>
+                        Print
+                    </button>
+                    <button class="btn-submit">Submit</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Product</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <p class="modal-subtitle">Select a product and specify the quantity to add to this transfer</p>
+
+            <div class="modal-body">
+                <div class="modal-form-group">
+                    <label>Product</label>
+                    <div class="search-input-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="productSearch" placeholder="Start typing to search" autocomplete="off">
+                        <div class="product-dropdown" id="productDropdown"></div>
+                    </div>
+                </div>
+
+                <div class="modal-form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="productQuantity" placeholder="Enter quantity" min="1">
+                    <div id="availabilityMessage" class="availability-message" style="display: none;"></div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-modal-add" id="modalAddBtn">Add</button>
+                <button class="btn-modal-cancel" id="modalCancelBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Picking Process Modal -->
+    <div id="pickingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Pick Products</h2>
+                <button class="modal-close" id="closePickingModal">&times;</button>
+            </div>
+            <p class="modal-subtitle">Confirm quantities for each selected product</p>
+
+            <div class="modal-body">
+                <div id="pickingProductsList" class="picking-products-list">
+                    <!-- Products will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn-modal-add" id="confirmPickingBtn">Confirm Picking</button>
+                <button class="btn-modal-cancel" id="cancelPickingBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
